@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>২০২৬ বৈশ্বিক নবায়নযোগ্য জ্বালানি রূপান্তর</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 35vh;
+            max-height: 400px;
+            min-height: 250px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 45vh;
+            }
+        }
+        .interactive-element {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .interactive-element:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.1);
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: #0d9488;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-slate-900 border-b border-slate-800 py-12 text-center sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-2">
+                ২০২৬ <span class="text-teal-500">নবায়নযোগ্য</span> দিগন্ত
+            </h1>
+            <p class="text-xs font-bold text-teal-400 uppercase tracking-[0.3em] mb-4">কৌশলী বুদ্ধিমত্তা ড্যাশবোর্ড</p>
+            <p class="mt-4 max-w-2xl text-xl text-slate-300 mx-auto">
+                টেকসই বৈশ্বিক শক্তি ব্যবস্থা এবং প্রযুক্তিগত আধুনিকায়নের ট্র্যাকিং। (বিস্তারিত জানতে যেকোনো গ্রাফ বা কার্ডে ক্লিক করুন)
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- KPI Cards -->
+        <section aria-labelledby="overview-heading">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div onclick="showModal('capacity')" class="interactive-element bg-slate-800 rounded-2xl shadow-xl p-8 border-t-4 border-teal-500 shadow-teal-900/20">
+                    <div class="text-slate-400 font-semibold mb-2 uppercase tracking-wide">মোট পরিচ্ছন্ন সক্ষমতা</div>
+                    <div class="text-5xl font-black text-white mb-2">৪,৮৫০<span class="text-2xl text-teal-500 ml-1">GW</span></div>
+                    <div class="text-sm text-teal-400 font-medium">&#9650; ১২% বার্ষিক বৃদ্ধি</div>
+                </div>
+                
+                <div onclick="showModal('investment')" class="interactive-element bg-slate-800 rounded-2xl shadow-xl p-8 border-t-4 border-rose-500 shadow-rose-900/20">
+                    <div class="text-slate-400 font-semibold mb-2 uppercase tracking-wide">বৈশ্বিক বিনিয়োগ</div>
+                    <div class="text-5xl font-black text-white mb-2">$১.৮<span class="text-2xl text-rose-500 ml-1">TRN</span></div>
+                    <div class="text-sm text-rose-400 font-medium">২০২৬ সালের প্রজেক্টের জন্য বরাদ্দ</div>
+                </div>
+
+                <div onclick="showModal('displacement')" class="interactive-element bg-slate-800 rounded-2xl shadow-xl p-8 border-t-4 border-yellow-500 shadow-yellow-900/20">
+                    <div class="text-slate-400 font-semibold mb-2 uppercase tracking-wide">জীবাশ্ম প্রতিস্থাপন</div>
+                    <div class="text-5xl font-black text-white mb-2">৯৫০<span class="text-2xl text-yellow-500 ml-1">Mt</span></div>
+                    <div class="text-sm text-yellow-400 font-medium">CO2 নির্গমন রোধ করা হয়েছে</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evolutionary Charts -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div onclick="showModal('evolution')" class="interactive-element bg-slate-800 rounded-3xl p-8 shadow-2xl border border-slate-700">
+                <h3 class="text-2xl font-bold text-white mb-4 text-center">সক্ষমতার বিবর্তন (২০১৬-২০২৬)</h3>
+                <p class="text-slate-400 text-sm mb-6 text-center">নবায়নযোগ্য বনাম জীবাশ্ম অবকাঠামোর ঐতিহাসিক পরিবর্তনের চিত্র।</p>
+                <div class="chart-container">
+                    <canvas id="capacityAreaChart"></canvas>
+                </div>
+            </div>
+
+            <div onclick="showModal('mix')" class="interactive-element bg-slate-800 rounded-3xl p-8 shadow-2xl border border-slate-700">
+                <h3 class="text-2xl font-bold text-white mb-4 text-center">২০২৬ বৈশ্বিক জ্বালানি মিশ্রণ</h3>
+                <p class="text-slate-400 text-sm mb-6 text-center">বর্তমানে সক্রিয় বিদ্যুৎ উৎপাদন ব্যবস্থার গঠনগত বিশ্লেষণ।</p>
+                <div class="chart-container">
+                    <canvas id="energyMixDonut"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Investment Bar -->
+        <section onclick="showModal('investmentTech')" class="interactive-element bg-slate-800 rounded-[2.5rem] p-8 lg:p-12 shadow-2xl border border-slate-700">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-4">প্রযুক্তি অনুযায়ী বিনিয়োগ বিশ্লেষণ</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">কোন প্রযুক্তিগুলো বর্তমানে বিনিয়োগের মূল ধারায় রয়েছে তার চিত্র।</p>
+            </div>
+            <div class="chart-container" style="height: 50vh; max-height: 500px;">
+                <canvas id="investmentBarChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Modernization Pipeline -->
+        <section aria-labelledby="process-heading">
+            <div class="text-center mb-12">
+                <h2 id="process-heading" class="text-3xl font-bold text-white mb-4">গ্রিড আধুনিকীকরণ পাইপলাইন</h2>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 max-w-5xl mx-auto">
+                <div onclick="showModal('p_gen')" class="interactive-element bg-slate-800 border-2 border-teal-500 rounded-2xl p-6 w-full md:w-1/4 text-center shadow-lg">
+                    <div class="text-4xl mb-4">&#9728;</div>
+                    <h4 class="font-bold text-white mb-2">উৎপাদন</h4>
+                    <p class="text-xs text-slate-400">সৌর ও বায়ু শক্তি উৎপাদন।</p>
+                </div>
+                <div class="flow-arrow rotate-90 md:rotate-0 text-teal-500">&#10142;</div>
+                <div onclick="showModal('p_store')" class="interactive-element bg-slate-800 border-2 border-yellow-500 rounded-2xl p-6 w-full md:w-1/4 text-center shadow-lg">
+                    <div class="text-4xl mb-4">&#9889;</div>
+                    <h4 class="font-bold text-white mb-2">সংরক্ষণ</h4>
+                    <p class="text-xs text-slate-400">ব্যাটারি ও গ্রিড সমন্বয়।</p>
+                </div>
+                <div class="flow-arrow rotate-90 md:rotate-0 text-teal-500">&#10142;</div>
+                <div onclick="showModal('p_dist')" class="interactive-element bg-slate-800 border-2 border-rose-500 rounded-2xl p-6 w-full md:w-1/4 text-center shadow-lg">
+                    <div class="text-4xl mb-4">&#128225;</div>
+                    <h4 class="font-bold text-white mb-2">স্মার্ট বিতরণ</h4>
+                    <p class="text-xs text-slate-400">AI-চালিত সরবরাহ ব্যবস্থা।</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GDP Scatter -->
+        <section onclick="showModal('gdp')" class="interactive-element bg-slate-800 rounded-[2.5rem] p-8 lg:p-12 shadow-2xl border border-slate-700 mb-12">
+            <h2 class="text-3xl font-bold text-white mb-4 text-center">GDP বনাম নবায়নযোগ্য গ্রহণ হার</h2>
+            <div class="chart-container" style="height: 45vh; max-height: 500px;">
+                <canvas id="correlationScatter"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Detailed Insight Modal -->
+    <div id="insightModal" class="modal flex items-center justify-center" onclick="closeModal()">
+        <div class="bg-slate-800 p-8 md:p-12 rounded-[2.5rem] max-w-2xl border border-teal-500/30 shadow-2xl m-4" onclick="event.stopPropagation()">
+            <h3 id="modalTitle" class="text-3xl font-bold text-white mb-6 border-b border-slate-700 pb-4">বিস্তারিত তথ্য</h3>
+            <p id="modalBody" class="text-slate-300 text-lg leading-relaxed mb-8"></p>
+            <button onclick="closeModal()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-black py-4 rounded-2xl transition-all shadow-lg shadow-teal-900/50">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 py-16 border-t border-slate-800 text-center">
+        <div class="mb-6">
+            <span class="text-slate-500 text-xs uppercase tracking-[0.3em] font-bold">ইনফোগ্রাফিক কিউরেটর</span>
+            <div class="text-teal-500 font-extrabold text-2xl mt-2 tracking-tight">Md Mahbubuzzaman</div>
+            <p class="text-slate-500 text-[10px] mt-1 font-bold">MANAGER, RRMD, PKSF</p>
+        </div>
+        <p class="text-slate-600 text-[10px] max-w-xs mx-auto">
+            ২০২৬ বৈশ্বিক জ্বালানি রূপান্তর বিশ্লেষণ। প্রযুক্তি: Chart.js এবং Tailwind CSS। (SVG/Mermaid মুক্ত)
+        </p>
+    </footer>
+
+    <script>
+        // Detailed Modal Content
+        const modalData = {
+            capacity: {
+                title: "মোট সক্ষমতা বিশ্লেষণ",
+                body: "২০২৬ সালের শুরুতে বৈশ্বিক পরিচ্ছন্ন জ্বালানি সক্ষমতা ৪,৮৫০ গিগাওয়াটে পৌঁছেছে। এটি নির্দেশ করে যে বিশ্ব এখন প্রথাগত কয়লা বিদ্যুৎ থেকে স্থায়ীভাবে সরে আসছে। মূলত সৌর ও বায়ু শক্তির প্রযুক্তিগত উন্নয়নের ফলেই এই দ্রুত প্রবৃদ্ধি সম্ভব হয়েছে।"
+            },
+            investment: {
+                title: "বৈশ্বিক বিনিয়োগ পরিস্থিতি",
+                body: "১.৮ ট্রিলিয়ন ডলারের এই বিনিয়োগ মূলত গ্রিন বন্ড এবং জলবায়ু তহবিলের মাধ্যমে আসছে। এটি প্রমাণ করে যে বিনিয়োগকারীরা এখন জীবাশ্ম জ্বালানির চেয়ে নবায়নযোগ্য প্রকল্পে দীর্ঘমেয়াদী আর্থিক নিরাপত্তা খুঁজে পাচ্ছেন।"
+            },
+            displacement: {
+                title: "জীবাশ্ম প্রতিস্থাপনের প্রভাব",
+                body: "৯৫০ মিলিয়ন টন কার্বন ডাই অক্সাইড রোধ করা পরিবেশের জন্য একটি বিশাল জয়। এটি প্রায় ২০ কোটি ডিজেল চালিত গাড়ির বার্ষিক নিঃসরণের সমান। এই প্রতিস্থাপন মূলত উন্নত গ্রিড ম্যানেজমেন্টের মাধ্যমে সম্ভব হয়েছে।"
+            },
+            evolution: {
+                title: "সক্ষমতার ঐতিহাসিক রূপান্তর",
+                body: "এই গ্রাফটি দেখায় যে ২০১৬ সাল থেকে নবায়নযোগ্য শক্তি একটি 'এক্সপোনেনশিয়াল' গতিতে বাড়ছে। এর বিপরীতে জীবাশ্ম জ্বালানির অবকাঠামো ২০২৪ সাল থেকে চূড়ান্ত পতন বা 'Structural Decline' শুরু করেছে।"
+            },
+            mix: {
+                title: "জ্বালানি মিশ্রণ এবং নেট-জিরো",
+                body: "২০২৬ সালের এনার্জি মিক্স বিশ্লেষণ করলে দেখা যায়, সৌর শক্তি এখন এককভাবে ২৫% বিদ্যুৎ সরবরাহ করছে। এটি প্যারিস চুক্তির ১.৫ ডিগ্রি সেলসিয়াস লক্ষ্যমাত্রার দিকে এগিয়ে যাওয়ার একটি পজিটিভ ইনডিকেটর।"
+            },
+            investmentTech: {
+                title: "প্রযুক্তিভিত্তিক ক্যাপিটাল অ্যালোকেশন",
+                body: "বিনিয়োগের সিংহভাগ সোলার এবং ব্যাটারি স্টোরেজে যাচ্ছে। বিশেষ করে 'লিথিয়াম-আয়ন' এবং 'ফ্লো ব্যাটারি' প্রযুক্তিতে বিনিয়োগ বেড়েছে যাতে রাতের বেলাও নিরবচ্ছিন্ন সৌর বিদ্যুৎ সরবরাহ নিশ্চিত করা যায়।"
+            },
+            p_gen: {
+                title: "উৎপাদন ধাপের গুরুত্ব",
+                body: "এটি পিকেএসএফ-এর সোলার অটো-রিকশা বা উপকূলীয় সৌর প্রকল্পের প্রাথমিক ধাপ। এখানে মূল চ্যালেঞ্জ হলো ইন্টারমিটেন্সি বা নিরবচ্ছিন্নতা নিশ্চিত করা।"
+            },
+            p_store: {
+                title: "সংরক্ষণ প্রযুক্তির ইনসাইট",
+                body: "সংরক্ষণ ধাপটি বর্তমানে ট্রানজিশন প্ল্যানের প্রাণ। ব্যাটারি স্টোরেজ ছাড়া নবায়নযোগ্য শক্তিকে বেস-লোড পাওয়ার হিসেবে ব্যবহার করা প্রায় অসম্ভব।"
+            },
+            p_dist: {
+                title: "স্মার্ট ডিস্ট্রিবিউশন",
+                body: "স্মার্ট গ্রিড এবং AI ব্যবহার করে লোড ব্যালেন্সিং করা হয়। এটি সিস্টেম লস কমায় এবং বিদ্যুৎ ব্যবহারের দক্ষতা বহুগুণ বৃদ্ধি করে।"
+            },
+            gdp: {
+                title: "অর্থনৈতিক ও জলবায়ু কো-রিলেশন",
+                body: "ডেটা অনুযায়ী উচ্চ মাথাপিছু আয়ের দেশগুলো দ্রুত ডিকার্বনাইজেশন করছে। তবে বাংলাদেশের মতো দেশগুলো 'Leapfrogging' প্রযুক্তির মাধ্যমে দ্রুত এই পথে এগিয়ে যাওয়ার সুযোগ পাচ্ছে।"
+            }
+        };
+
+        function showModal(key) {
+            document.getElementById('modalTitle').innerText = modalData[key].title;
+            document.getElementById('modalBody').innerText = modalData[key].body;
+            document.getElementById('insightModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('insightModal').style.display = 'none';
+        }
+
+        // Global Chart Config
+        const chartColors = {
+            teal: '#0d9488',
+            rose: '#f43f5e',
+            yellow: '#eab308',
+            textLight: '#94a3b8'
+        };
+
+        const globalTooltip = {
+            callbacks: {
+                title: (items) => Array.isArray(items[0].chart.data.labels[items[0].dataIndex]) ? items[0].chart.data.labels[items[0].dataIndex].join(' ') : items[0].chart.data.labels[items[0].dataIndex]
+            },
+            backgroundColor: '#0f172a',
+            padding: 12,
+            borderWidth: 1,
+            borderColor: '#334155'
+        };
+
+        Chart.defaults.color = chartColors.textLight;
+        Chart.defaults.font.family = "'Hind Siliguri', sans-serif";
+
+        // Area Chart
+        new Chart(document.getElementById('capacityAreaChart'), {
+            type: 'line',
+            data: {
+                labels: ['২০১৬', '২০১৮', '২০২০', '২০২২', '২০২৪', '২০২৬'],
+                datasets: [
+                    { label: 'নবায়নযোগ্য (GW)', data: [1800, 2300, 2800, 3500, 4200, 4850], borderColor: chartColors.teal, backgroundColor: 'rgba(13, 148, 136, 0.2)', fill: true, tension: 0.4 },
+                    { label: 'জীবাশ্ম (GW)', data: [5200, 5300, 5350, 5250, 5100, 4900], borderColor: chartColors.rose, backgroundColor: 'rgba(244, 63, 94, 0.1)', fill: true, tension: 0.4 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: globalTooltip } }
+        });
+
+        // Donut
+        new Chart(document.getElementById('energyMixDonut'), {
+            type: 'doughnut',
+            data: {
+                labels: [['সৌর শক্তি', 'উৎপাদন'], ['বায়ু শক্তি', 'অ্যারে'], ['জলবিদ্যুৎ', 'প্রকল্প'], ['নিউক্লিয়ার', 'বেস-লোড'], ['কয়লা ও গ্যাস', 'কম্বাশন']],
+                datasets: [{ data: [25, 20, 15, 10, 30], backgroundColor: [chartColors.yellow, chartColors.teal, '#3b82f6', '#8b5cf6', chartColors.rose], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { tooltip: globalTooltip, legend: { position: 'right' } } }
+        });
+
+        // Horizontal Bar
+        new Chart(document.getElementById('investmentBarChart'), {
+            type: 'bar',
+            data: {
+                labels: [['সৌর PV', 'ইউটিলিটি'], ['অফশোর উইন্ড', 'ডেভেলপমেন্ট'], ['গ্রিড স্কেল', 'স্টোরেজ'], ['হাইড্রোজেন', 'ইলেক্ট্রোলাইসিস'], ['জিওথার্মাল', 'প্রসারণ']],
+                datasets: [{ label: 'বিনিয়োগ ($ বিলিয়ন)', data: [450, 320, 280, 150, 80], backgroundColor: chartColors.teal, borderRadius: 10 }]
+            },
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { tooltip: globalTooltip, legend: { display: false } } }
+        });
+
+        // Scatter
+        new Chart(document.getElementById('correlationScatter'), {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'দেশসমূহ',
+                    data: [{x: 25000, y: 35}, {x: 45000, y: 55}, {x: 12000, y: 20}, {x: 65000, y: 70}, {x: 35000, y: 40}, {x: 8000, y: 15}, {x: 75000, y: 80}, {x: 42000, y: 48}],
+                    backgroundColor: chartColors.yellow,
+                    pointRadius: 10
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { tooltip: globalTooltip, legend: { display: false } },
+                scales: {
+                    x: { title: { display: true, text: 'মাথাপিছু GDP (USD)' }, grid: { color: '#1e293b' } },
+                    y: { title: { display: true, text: 'গ্রহণ হার (%)' }, beginAtZero: true, grid: { color: '#1e293b' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
